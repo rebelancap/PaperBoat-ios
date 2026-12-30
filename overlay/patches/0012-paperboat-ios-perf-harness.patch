@@ -1235,7 +1235,7 @@ measurement protocol. The `gPBIosGpuMs` probe in gfx_metal.cpp is, though.
  }
 --- a/src/main_loop.c
 +++ b/src/main_loop.c
-@@ -8,6 +8,11 @@
+@@ -9,6 +9,11 @@
  #include "audio/public.h"
  #include "dx/profiling.h"
  #include "port/interpolation/FrameInterpolation.h"
@@ -1247,7 +1247,7 @@ measurement protocol. The `gPBIosGpuMs` probe in gfx_metal.cpp is, though.
  
  s32 gOverrideFlags;
  s32 gTimeFreezeMode;
-@@ -200,6 +205,11 @@
+@@ -203,6 +208,11 @@
      gMainGfxPos = &gDisplayContext->mainGfx[0];
  
      if (gOverrideFlags & GLOBAL_OVERRIDES_DISABLE_DRAW_FRAME) {

@@ -172,7 +172,19 @@ fi
 # "No" on Run PaperBoat QUITS the app, and it overlaps No O2R's Yes, so each
 # tap below is chosen to hit its own Yes and only a Yes or dead background on
 # the other two: landscape (325,231), (340,257), (310,231).
-YES_TAPS=("189 325" "163 340" "189 310")
+#
+# Upstream 1.0.4 sync (M-042): overlay 0042 reworded the first prompt ("Paper
+# Mario ROM Needed", Yes/Quit), which moved its buttons: Yes x 271-302, Quit
+# x 309-346, y 245-267. The old (325,231) missed and (340,257) hit QUIT; the
+# app exited and the third tap opened whatever icon was under it on the home
+# screen. Its Yes is (286,257), dead background on the other two, and it must
+# go FIRST: (340,257) is only safe once this prompt is gone.
+YES_TAPS=("163 286" "163 340" "189 310")
+
+app_alive() {
+    (set +o pipefail; xcrun simctl spawn "$UDID" launchctl list 2>/dev/null \
+        | grep -q "UIKitApplication:$BUNDLE_ID")
+}
 
 TIMEOUT="${PAPERBOAT_SIM_TIMEOUT:-480}"
 info "polling for the title screen (up to ${TIMEOUT}s)"
@@ -211,6 +223,8 @@ while [ $SECONDS -lt $DEADLINE ]; do
             info "dialog on screen — answering Yes (round $ROUND): ${YES_TAPS[*]}"
             for yt in "${YES_TAPS[@]}"; do
                 read -r TX TY <<<"$yt"
+                # Never tap a home screen: that launches another project's app.
+                app_alive || die "the app exited while its first-run prompts were being answered (a tap hit Quit?)"
                 idb ui tap --udid "$UDID" "$TX" "$TY" >/dev/null 2>&1 \
                     || die "idb ui tap failed (is idb_companion able to reach $UDID?)"
                 sleep 2

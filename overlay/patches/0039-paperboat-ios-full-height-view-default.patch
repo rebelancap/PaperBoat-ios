@@ -70,7 +70,7 @@ Match-count asserted against the pristine vendor state.
  static bool cam_is_full_height_rect(s32 x, s32 y, s32 w, s32 h) {
 --- a/src/port/ui/PaperboatMenuEnhancements.cpp
 +++ b/src/port/ui/PaperboatMenuEnhancements.cpp
-@@ -110,7 +110,14 @@
+@@ -137,7 +137,14 @@
      AddWidget(path, "Full Height View", WIDGET_CVAR_CHECKBOX)
          .CVar(CVAR_ENHANCEMENT("Graphics.FullHeightView"))
          .Options(

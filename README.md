@@ -48,7 +48,7 @@ Xcode.) Then add the source in SideStore exactly as above.
 yourself ([Sideloadly](https://sideloadly.io) works too).
 
 Then **add your Paper Mario ROM** — the app walks you through it on first launch: pick
-the `.z64` in Files, it checks the hash, and extracts it into the game archive on the
+the `.z64` (or `.n64`) in Files, it checks the hash, and extracts it into the game archive on the
 device. Extraction takes a couple of minutes; the app restarts into the game when it
 finishes.
 
@@ -99,7 +99,7 @@ being killed for memory. PaperBoat keeps a texture-memory budget for exactly thi
 - An iPhone or iPad on **iOS 16.3 or newer** (upstream PaperBoat's own floor). Builds are
   made against the current iOS release, which is where they are tested
 - **SideStore**, installed with [iloader](https://github.com/nab138/iloader)
-- Your own **US Paper Mario ROM** (`.z64`). The app verifies its hash and tells you if it
+- Your own **US Paper Mario ROM** (`.z64` or `.n64`). The app verifies its hash and tells you if it
   is not the version it knows
 
 ## FAQ

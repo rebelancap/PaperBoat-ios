@@ -28,19 +28,19 @@ already-applied 0042 is reversed in memory first. Every edit asserts its count.
 
 --- a/src/port/extractor/GameExtractor.cpp
 +++ b/src/port/extractor/GameExtractor.cpp
-@@ -17,6 +17,11 @@
+@@ -16,6 +16,11 @@
+ #include "spdlog/spdlog.h"
  
  #include "port/FilePicker.h"
- 
++
 +#ifdef __IOS__
 +// PAPERBOAT_IOS (overlay 0042): app/ios/PaperBoatIosShell.m.
 +extern "C" void PBIos_PickRomFile(void (*done)(const char* path, void* user), void* user);
 +#endif
-+
+ #include <ship/utils/binarytools/BitConverter.h>
+ 
  #ifdef __EMSCRIPTEN__
- #include "port/web/WebUtils.h"
- #endif
-@@ -123,7 +128,21 @@
+@@ -126,7 +131,21 @@
      // Blocks (ASYNCIFY) until the user picks a file or cancels.
      const std::string romPath = WebFilePicker_PickROM();
      finish(!romPath.empty() && LoadRomFromPath(romPath));
@@ -65,7 +65,7 @@ already-applied 0042 is reversed in memory first. Every edit asserts its count.
  #else
 --- a/src/port/Engine.cpp
 +++ b/src/port/Engine.cpp
-@@ -621,7 +621,16 @@
+@@ -568,7 +568,16 @@
                          promptStep = PS_WEB_CHOICE;
  #else
                          PaperboatGui::RegisterPopup(

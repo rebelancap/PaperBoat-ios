@@ -11,11 +11,11 @@ VENDOR="$ROOT/vendor/PaperBoat"
 
 # --- D0 pins (see the design notes) ---------------------------------------------
 PB_REPO="https://github.com/HarbourMasters/PaperBoat.git"
-# Upstream tag 1.0.3 ("Mulberry Delta 1.0.3"). Was 1.0.2 (b721efd6) until the
-# 1.0.3 sync (D43), 1.0.0 (5489baad) until round 26. LUS is JeodC/libultraship branch lus-converge;
+# Upstream tag 1.0.4 ("Mulberry Echo 1.0.4"). Was 1.0.3 (7f038b85) until the
+# 1.0.4 sync (D44; LUS and Torch did not move), 1.0.2 (b721efd6) until D43, 1.0.0 (5489baad) until round 26. LUS is JeodC/libultraship branch lus-converge;
 # Torch moved from JeodC/Torch-LH (pm64) to HarbourMasters/Torch (main) in
 # upstream d60b803f5, which is why the submodule URLs are re-synced below.
-PB_PIN="7f038b8552b1bf5c297a5fd06738d8f245851833"
+PB_PIN="52b83aaa220893274fb2972a6a33888c7fd44316"
 LUS_PIN="7f1bd60e9442d83acd3bee00c9d8a07270d0777e"
 TORCH_PIN="72960ca16f4723f96aaf4037b76072c230af8c11"
 
